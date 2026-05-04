@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoRa IoT Dashboard</title>
+  
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <div class="header-title">
+          <h1>IoT Monitor</h1>
+          <p>Real-time VPD & Climate Control</p>
+        </div>
+        <div id="status" class="status-indicator">
+          <span id="connectionStatus" class="status-badge"><i class="fas fa-circle"></i> Offline</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="metrics-grid">
+        <div class="metric-card vpd-card">
+          <div class="metric-header">
+            <span class="metric-icon"><i class="fas fa-droplet"></i></span>
+            <span class="metric-label">VPD</span>
+          </div>
+          <div class="metric-value" id="vpdValue">--</div>
+          <div class="metric-unit">kPa</div>
+          <div class="metric-detail" id="vpdStatus">Threshold: 1.50 kPa</div>
+        </div>
+        
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-icon"><i class="fas fa-thermometer-half"></i></span>
+            <span class="metric-label">Temperature</span>
+          </div>
+          <div class="metric-value" id="tempValue">--</div>
+          <div class="metric-unit">°C</div>
+        </div>
+        
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-icon"><i class="fas fa-cloud-sun"></i></span>
+            <span class="metric-label">Humidity</span>
+          </div>
+          <div class="metric-value" id="humValue">--</div>
+          <div class="metric-unit">%</div>
+        </div>
+        
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-icon"><i class="fas fa-gauge"></i></span>
+            <span class="metric-label">Pressure</span>
+          </div>
+          <div class="metric-value" id="presValue">--</div>
+          <div class="metric-unit">hPa</div>
+        </div>
+        
+        <div class="metric-card relay-card">
+          <div class="metric-header">
+            <span class="metric-icon"><i class="fas fa-power-off"></i></span>
+            <span class="metric-label">Relay</span>
+          </div>
+          <div class="metric-value" id="relayValue">--</div>
+          <div class="metric-detail" id="relayStatus">Climate Control</div>
+        </div>
+        
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-icon"><i class="fas fa-signal"></i></span>
+            <span class="metric-label">Signal</span>
+          </div>
+          <div class="metric-value" id="rssiValue">--</div>
+          <div class="metric-unit">dBm</div>
+          <div class="metric-detail" id="snrValue">SNR: --</div>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="chartCanvas"></canvas>
+      </div>
+    </main>
+
+    <footer>
+      <p id="lastUpdate">Last update: --</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
